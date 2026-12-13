@@ -5,9 +5,9 @@
     - [ ] axum
     - [ ] chrono
     - [ ] config
-    - [ ] dotenvy
+    - [x] dotenvy
     - [ ] mockito
-    - [ ] poise
+    - [x] poise
     - [x] reqwest
     - [ ] rstest
     - [x] serde
@@ -23,3 +23,4 @@
     - [ ] utoipa
     - [ ] uuid
     - [ ] validator
+    - [x] clap
