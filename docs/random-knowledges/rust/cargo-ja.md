@@ -1,43 +1,26 @@
 # Cargo と Crate
 
-Cargo は Rust のビルド・依存関係・テストを管理する標準ツールです。
+Cargo は Rust のビルド、依存関係、テストを管理する標準ツールです。
 
 ## 用語
 
 - **Cargo**: Rust のパッケージマネージャー兼ビルドツール。
 - **Package**: `Cargo.toml` を持つプロジェクト単位。
-- **Crate**: Rust のコンパイル単位。実行ファイルやライブラリの入口になる。
+- **Crate**: Rust のコンパイル単位。バイナリまたはライブラリのルートになる。
 - **Module**: `mod` で定義する、コードを整理するための単位。
-- **Registry**: Crate を公開・取得するためのレジストリ。一般的には crates.io を使う。
+- **Registry**: Crate を公開・取得するレジストリ。一般的には crates.io を使う。
 
 ## よく使うコマンド
 
 ```powershell
-# 新しいバイナリプロジェクトを作成
 cargo new example
-
-# ビルド
 cargo build
-
-# 最適化ビルド
 cargo build --release
-
-# 実行
 cargo run
-
-# テスト
 cargo test
-
-# 依存クレートを追加
 cargo add serde --features derive
-
-# 依存関係を更新
 cargo update
-
-# フォーマット
 cargo fmt
-
-# Clippy による静的解析
 cargo clippy
 ```
 
