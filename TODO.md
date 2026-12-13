@@ -1,0 +1,25 @@
+# TODO.md
+
+- [ ] Packages
+    - [ ] anyhow
+    - [ ] axum
+    - [ ] chrono
+    - [ ] config
+    - [ ] dotenvy
+    - [ ] mockito
+    - [ ] poise
+    - [x] reqwest
+    - [ ] rstest
+    - [x] serde
+        - [x] serde_json
+    - [ ] serenity
+    - [ ] songbird
+    - [ ] sqlx
+    - [x] thiserror
+    - [x] tokio
+    - [ ] tower-http
+    - [x] tracing
+        - [x] tracing-subscriber
+    - [ ] utoipa
+    - [ ] uuid
+    - [ ] validator
