@@ -3,7 +3,7 @@ use clap::{Parser, Subcommand};
 use tracing::info;
 
 use crate::bot;
-use crate::config::Config;
+use crate::config::ConfigLoader;
 
 #[derive(Debug, Parser)]
 #[command(name = env!("CARGO_PKG_NAME"), version, about)]
@@ -32,14 +32,21 @@ enum ConfigCommands {
 pub(crate) async fn run(cli: Cli) -> Result<()> {
     match cli.command {
         Commands::Bot => {
-            let config = Config::from_env()?;
+            let config = ConfigLoader::new().load()?;
+
+            crate::init_tracing(&config.log_level)?;
+
             bot::run(config).await
         }
         Commands::Config {
             command: ConfigCommands::Check,
         } => {
-            Config::from_env()?;
+            let config = ConfigLoader::new().load()?;
+
+            crate::init_tracing(&config.log_level)?;
+
             info!("Configuration is valid.");
+
             Ok(())
         }
     }

@@ -1,21 +1,21 @@
-use std::env;
+use anyhow::Result;
+use serde::Deserialize;
+use serde_json::Value;
 
-use anyhow::{Context, Result, ensure};
-
+/// Application definition.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub(crate) struct Config {
+    /// Discord bot authentication token.
     pub(crate) discord_token: String,
+
+    /// Application logging verbosity.
+    pub(crate) log_level: String,
 }
 
 impl Config {
-    pub(crate) fn from_env() -> Result<Self> {
-        let discord_token =
-            env::var("DISCORD_TOKEN").context("DISCORD_TOKEN is not set")?;
-
-        ensure!(
-            !discord_token.trim().is_empty(),
-            "DISCORD_TOKEN must not be empty"
-        );
-
-        Ok(Self { discord_token })
+    /// Creates a configuration instance from validated values.
+    pub(crate) fn from_value(value: Value) -> Result<Self> {
+        Ok(serde_json::from_value(value)?)
     }
 }

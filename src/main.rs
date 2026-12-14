@@ -2,7 +2,7 @@ mod bot;
 mod cli;
 mod config;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use clap::Parser;
 use tracing_subscriber::EnvFilter;
 
@@ -10,17 +10,16 @@ use tracing_subscriber::EnvFilter;
 async fn main() -> Result<()> {
     let _ = dotenvy::dotenv();
 
-    init_tracing()?;
-
     cli::run(cli::Cli::parse()).await
 }
 
-fn init_tracing() -> Result<()> {
-    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
+pub(crate) fn init_tracing(log_level: &str) -> Result<()> {
+    let filter = EnvFilter::try_new(log_level).context("Invalid logging filter configuration")?;
 
     tracing_subscriber::fmt()
         .with_env_filter(filter)
-        .try_init()?;
+        .try_init()
+        .map_err(|error| anyhow::anyhow!("Failed to initialize tracing subscriber: {error}"))?;
 
     Ok(())
 }

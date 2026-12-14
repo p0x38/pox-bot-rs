@@ -4,7 +4,7 @@
     - [ ] anyhow
     - [ ] axum
     - [ ] chrono
-    - [ ] config
+    - [x] config
     - [x] dotenvy
     - [ ] mockito
     - [x] poise
@@ -19,6 +19,8 @@
     - [x] tokio
     - [ ] tower-http
     - [x] tracing
+        - [x] tracing-appender
+        - [x] tracing-loki
         - [x] tracing-subscriber
     - [ ] utoipa
     - [ ] uuid
